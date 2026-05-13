@@ -1,0 +1,36 @@
+﻿a.navbar-brand {
+  white-space: normal;
+  text-align: left;
+  word-break: normal;
+  max-width: 25rem;
+  line-height: 1.15;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: var(--rs-primary);
+  border-color: var(--rs-primary);
+}
+
+.border-top {
+  border-top: 1px solid var(--rs-line);
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--rs-line);
+}
+
+.box-shadow {
+  box-shadow: 0 8px 20px rgba(66, 40, 21, 0.08);
+}
+
+button.accept-policy {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.footer {
+  width: 100%;
+  white-space: normal;
+}

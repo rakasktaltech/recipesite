@@ -1,0 +1,97 @@
+@page
+@model WebApp.Pages_Ingredients.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Manage ingredients</h1>
+
+<!-- Filtering Panel -->
+<div class="filter-panel" style="border: 1px solid #ddd; padding: 8px 12px; margin-bottom: 16px; background-color: #f9f9f9;">
+    <form method="post" style="margin-bottom: 0;">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 8px;">
+            <div style="display: flex; flex-direction: column; min-width: 140px; margin-right: 8px;">
+                <label for="FilterName" style="font-size: 0.95em;">Name</label>
+                <input type="text" id="FilterName" name="FilterName" class="form-control form-control-sm" style="min-width: 120px;" placeholder="Name" value="@Model.FilterName" />
+            </div>
+            <div style="display: flex; flex-direction: column; min-width: 140px; margin-right: 8px;">
+                <label for="FilterMeasurementUnit" style="font-size: 0.95em;">Measurement Unit</label>
+                <select id="FilterMeasurementUnit" name="FilterMeasurementUnit" class="form-control form-control-sm" style="min-width: 120px;">
+                    <option value="">Any</option>
+                    @foreach (var mu in Enum.GetValues(typeof(Domain.EMeasurementUnit)).Cast<Domain.EMeasurementUnit>())
+                    {
+                        <option value="@mu" selected="@(Model.FilterMeasurementUnit == mu)">@mu</option>
+                    }
+                </select>
+            </div>
+            <div style="display: flex; flex-direction: column; min-width: 120px; margin-right: 8px;">
+                <label for="FilterIsAllergen" style="font-size: 0.95em;">Is Allergen</label>
+                <select id="FilterIsAllergen" name="FilterIsAllergen" class="form-control form-control-sm" style="min-width: 80px;">
+                    <option value="">Any</option>
+                    <option value="true" selected="@(Model.FilterIsAllergen == true)">Yes</option>
+                    <option value="false" selected="@(Model.FilterIsAllergen == false)">No</option>
+                </select>
+            </div>
+            <div style="display: flex; flex-direction: column; min-width: 140px; margin-right: 8px;">
+                <label for="FilterCaloriesPerReferenceAmount" style="font-size: 0.95em;">Calories &lt;</label>
+                <input type="number" id="FilterCaloriesPerReferenceAmount" name="FilterCaloriesPerReferenceAmount" class="form-control form-control-sm" style="min-width: 80px;" placeholder="e.g., 500" value="@(Model.FilterCaloriesPerReferenceAmount.HasValue ? Model.FilterCaloriesPerReferenceAmount.ToString() : "")" />
+            </div>
+            <div style="display: flex; flex-direction: row; align-items: flex-end; min-width: 220px; gap: 8px; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.location.href=window.location.pathname">Clear Filters</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<p>
+    <a asp-page="Create">Add a new ingredient</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Ingredient[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ingredient[0].MeasurementUnit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ingredient[0].IsAllergen)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ingredient[0].ReferenceAmountInMeasurementUnit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Ingredient[0].CaloriesPerReferenceAmount)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Ingredient) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MeasurementUnit)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IsAllergen)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ReferenceAmountInMeasurementUnit)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CaloriesPerReferenceAmount)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

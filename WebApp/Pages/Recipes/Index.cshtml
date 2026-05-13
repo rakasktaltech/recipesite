@@ -1,0 +1,118 @@
+@page
+@model WebApp.Pages_Recipes.IndexModel
+@using Domain
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Explore these magnificent recepies</h1>
+
+<!-- Filtering Panel -->
+<div class="filter-panel" style="border: 1px solid #ddd; padding: 8px 12px; margin-bottom: 16px; background-color: #f9f9f9;">
+    <form method="post" style="margin-bottom: 0;">
+        <div style="display: flex; flex-wrap: wrap; align-items: end; gap: 8px;">
+            <div style="display: flex; flex-direction: column; min-width: 140px; margin-right: 8px;">
+                <label for="FilterName" style="font-size: 0.95em;">Name</label>
+                <input type="text" id="FilterName" name="FilterName" class="form-control form-control-sm" style="min-width: 120px;" placeholder="Name" value="@Model.FilterName" />
+            </div>
+            <div style="display: flex; flex-direction: column; min-width: 140px; margin-right: 8px;">
+                <label for="FilterIngredientId" style="font-size: 0.95em;">Ingredient</label>
+                <select id="FilterIngredientId" name="FilterIngredientId" class="form-control form-control-sm" style="min-width: 120px;">
+                    <option value="">Any</option>
+                    @foreach (var ingredient in Model.AvailableIngredients)
+                    {
+                        <option value="@ingredient.Id" selected="@(Model.FilterIngredientId == ingredient.Id)">@ingredient.Name</option>
+                    }
+                </select>
+            </div>
+            <div style="display: flex; flex-direction: column; min-width: 140px; margin-right: 8px;">
+                <label for="FilterPrepTimeMinutes" style="font-size: 0.95em;">Prep Time &lt; (min)</label>
+                <input type="number" id="FilterPrepTimeMinutes" name="FilterPrepTimeMinutes" class="form-control form-control-sm" style="min-width: 80px;" placeholder="e.g., 30" value="@(Model.FilterPrepTimeMinutes.HasValue ? Model.FilterPrepTimeMinutes.ToString() : "")" />
+            </div>
+            <div style="display: flex; flex-direction: column; min-width: 140px; margin-right: 8px;">
+                <label for="FilterMealCourse" style="font-size: 0.95em;">Meal Course</label>
+                <select id="FilterMealCourse" name="FilterMealCourse" class="form-control form-control-sm" style="min-width: 100px;">
+                    <option value="">Any</option>
+                    @foreach (var course in Enum.GetValues(typeof(EMealCourse)).Cast<EMealCourse>())
+                    {
+                        <option value="@course" selected="@(Model.FilterMealCourse == course)">@course</option>
+                    }
+                </select>
+            </div>
+            <div style="display: flex; flex-direction: column; min-width: 140px; margin-right: 8px;">
+                <label for="FilterCaloriesPerServing" style="font-size: 0.95em;">Calories &lt;</label>
+                <input type="number" id="FilterCaloriesPerServing" name="FilterCaloriesPerServing" class="form-control form-control-sm" style="min-width: 80px;" placeholder="e.g., 500" step="0.01" value="@(Model.FilterCaloriesPerServing.HasValue ? Model.FilterCaloriesPerServing.ToString() : "")" />
+            </div>
+            <div style="display: flex; flex-direction: row; align-items: flex-end; min-width: 220px; gap: 8px; margin-top: 20px;">
+                <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.location.href=window.location.pathname">Clear Filters</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Recipe[0].Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Recipe[0].Instructions)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Recipe[0].PreparationWay)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Recipe[0].PreparationTimeInMinutes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Recipe[0].MealCourse)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Recipe[0].BaseServings)
+            </th>
+            <th>
+                Calories per Serving
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Recipe) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Instructions)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PreparationWay)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PreparationTimeInMinutes)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MealCourse)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.BaseServings)
+            </td>
+            <td>
+                @Model.GetCaloriesPerServing(item).ToString("F2")
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<p>
+    <a asp-page="CreateNewRecipe">Create New Recipe</a>
+</p>

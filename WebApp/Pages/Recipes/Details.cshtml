@@ -1,0 +1,194 @@
+@page
+@model WebApp.Pages_Recipes.DetailsModel
+@{
+    ViewData["Title"] = "Recipe Details";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="mb-0">Recipe Details</h1>
+    <div class="d-flex gap-2">
+        <form method="post" asp-page-handler="UpdateRecipe" asp-route-id="@Model.Recipe.Id" class="d-inline" onsubmit="return confirm('Are you sure you want to overwrite this recipe with the current adjusted servings and ingredients?');">
+            @for (var i = 0; i < Model.WorkingIngredients.Count; i++)
+            {
+                <input type="hidden" asp-for="WorkingIngredients[i].IngredientId" />
+                <input type="hidden" asp-for="WorkingIngredients[i].AmountInReferenceUnits" />
+            }
+            <input type="hidden" asp-for="TargetServings" />
+            <button type="submit" class="btn btn-warning btn-sm">Update Recipe</button>
+        </form>
+        <a asp-page="./Edit" asp-route-id="@Model.Recipe.Id" class="btn btn-outline-primary btn-sm">Edit Recipe</a>
+        <a asp-page="./Index" class="btn btn-outline-secondary btn-sm">Back to List</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-lg-7">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Recipe Overview</h4>
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Recipe.Name)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Recipe.Name)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Recipe.PreparationWay)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Recipe.PreparationWay)</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Recipe.PreparationTimeInMinutes)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Recipe.PreparationTimeInMinutes) min</dd>
+
+                    <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Recipe.MealCourse)</dt>
+                    <dd class="col-sm-8">@Html.DisplayFor(model => model.Recipe.MealCourse)</dd>
+
+                    <dt class="col-sm-4">Base Servings</dt>
+                    <dd class="col-sm-8">@Model.Recipe.BaseServings</dd>
+
+                    <dt class="col-sm-4">Instructions</dt>
+                    <dd class="col-sm-8" style="white-space: pre-wrap;">@Html.DisplayFor(model => model.Recipe.Instructions)</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+        <div class="card border-0 shadow-sm h-100" style="background-color: #f8fbff;">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 col-md-7 border-end">
+                        <h4 class="card-title">Adjust Recipe</h4>
+                        <p class="text-muted small mb-2">Changes here are preview-only and are not saved to the recipe.</p>
+
+                        <form method="post" asp-page-handler="Adjust" asp-route-id="@Model.Recipe.Id" class="mb-3">
+                            @for (var i = 0; i < Model.WorkingIngredients.Count; i++)
+                            {
+                                <input type="hidden" asp-for="WorkingIngredients[i].IngredientId" />
+                                <input type="hidden" asp-for="WorkingIngredients[i].AmountInReferenceUnits" />
+                            }
+                            <div class="d-flex gap-2 align-items-end">
+                                <div class="flex-grow-1">
+                                    <label asp-for="TargetServings" class="form-label">Servings</label>
+                                    <input asp-for="TargetServings" class="form-control form-control-sm" min="1" />
+                                    <span asp-validation-for="TargetServings" class="text-danger small"></span>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+                            </div>
+                        </form>
+
+                        <form method="post" asp-page-handler="AddIngredient" asp-route-id="@Model.Recipe.Id">
+                            @for (var i = 0; i < Model.WorkingIngredients.Count; i++)
+                            {
+                                <input type="hidden" asp-for="WorkingIngredients[i].IngredientId" />
+                                <input type="hidden" asp-for="WorkingIngredients[i].AmountInReferenceUnits" />
+                            }
+                            <input type="hidden" asp-for="TargetServings" />
+                            <div class="row g-2 align-items-end">
+                                <div class="col-12">
+                                    <label asp-for="IngredientToAddId" class="form-label">Add Ingredient</label>
+                                    <select asp-for="IngredientToAddId" class="form-select form-select-sm">
+                                        <option value="0">Select ingredient</option>
+                                        @foreach (var ingredient in Model.AvailableIngredients)
+                                        {
+                                            <option value="@ingredient.Id">@ingredient.Name (@ingredient.ReferenceAmountInMeasurementUnit @ingredient.MeasurementUnit)</option>
+                                        }
+                                    </select>
+                                    <span asp-validation-for="IngredientToAddId" class="text-danger small"></span>
+                                </div>
+                                <div class="col-7">
+                                    <label asp-for="IngredientAmountToAdd" class="form-label">Amount for current servings</label>
+                                    <input asp-for="IngredientAmountToAdd" class="form-control form-control-sm" min="1" />
+                                    <span asp-validation-for="IngredientAmountToAdd" class="text-danger small"></span>
+                                </div>
+                                <div class="col-5 d-grid">
+                                    <button type="submit" class="btn btn-success btn-sm">Add</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <hr />
+                        <div class="small">
+                            <div class="d-flex justify-content-between">
+                                <span>Target servings</span>
+                                <strong>@Model.TargetServings</strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Adjusted calories / serving</span>
+                                <strong>@Model.AdjustedCaloriesPerServing.ToString("0.##")</strong>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Total adjusted ingredients</span>
+                                <strong>@Model.AdjustedIngredients.Count</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-5">
+                        <h6 class="mb-2 mt-3 mt-md-0">Allergen Types in Recipe</h6>
+                        @if (Model.PresentAllergenTypes.Any())
+                        {
+                            <ul class="mb-0 ps-3">
+                                @foreach (var allergen in Model.PresentAllergenTypes)
+                                {
+                                    <li>@allergen</li>
+                                }
+                            </ul>
+                        }
+                        else
+                        {
+                            <span class="text-muted small">No allergens present in current preview.</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mb-2">Ingredients in This Recipe</h4>
+<div class="filter-panel" style="border: 1px solid #ddd; padding: 8px 12px; margin-bottom: 16px; background-color: #f9f9f9;">
+    <span class="small text-muted">Ingredient preview is based on current adjustment settings only.</span>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Reference Amount</th>
+            <th>Calories / Ref.</th>
+            <th>Adjusted Multiplier</th>
+            <th>Total Amount</th>
+            <th>Measurement Unit</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (!Model.AdjustedIngredients.Any())
+        {
+            <tr>
+                <td colspan="7" class="text-muted">No ingredients in the current preview.</td>
+            </tr>
+        }
+        else
+        {
+            @foreach (var item in Model.AdjustedIngredients)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.ReferenceAmountInMeasurementUnit</td>
+                    <td>@item.CaloriesPerReferenceAmount</td>
+                    <td>@item.AdjustedAmountInReferenceUnits</td>
+                    <td>@(item.AdjustedAmountInReferenceUnits * item.ReferenceAmountInMeasurementUnit)</td>
+                    <td>@item.MeasurementUnit</td>
+                    <td>
+                        <form method="post" asp-page-handler="RemoveIngredient" asp-route-id="@Model.Recipe.Id" asp-route-ingredientId="@item.IngredientId" class="d-inline">
+                            @for (var i = 0; i < Model.WorkingIngredients.Count; i++)
+                            {
+                                <input type="hidden" asp-for="WorkingIngredients[i].IngredientId" />
+                                <input type="hidden" asp-for="WorkingIngredients[i].AmountInReferenceUnits" />
+                            }
+                            <input type="hidden" asp-for="TargetServings" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

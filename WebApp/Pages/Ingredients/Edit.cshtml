@@ -1,0 +1,57 @@
+@page
+@model WebApp.Pages_Ingredients.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Ingredient</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Ingredient.Name" class="control-label"></label>
+                <input asp-for="Ingredient.Name" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Ingredient.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Ingredient.MeasurementUnit" class="control-label"></label>
+                <select asp-for="Ingredient.MeasurementUnit" class="form-control" aria-required="true" asp-items="Html.GetEnumSelectList<Domain.EMeasurementUnit>()"></select>
+                <span asp-validation-for="Ingredient.MeasurementUnit" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="Ingredient.IsAllergen" /> @Html.DisplayNameFor(model => model.Ingredient.IsAllergen)
+                </label>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ingredient.ReferenceAmountInMeasurementUnit" class="control-label"></label>
+                <input asp-for="Ingredient.ReferenceAmountInMeasurementUnit" class="form-control" />
+                <span asp-validation-for="Ingredient.ReferenceAmountInMeasurementUnit" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Ingredient.CaloriesPerReferenceAmount" class="control-label"></label>
+                <input asp-for="Ingredient.CaloriesPerReferenceAmount" class="form-control" />
+                <span asp-validation-for="Ingredient.CaloriesPerReferenceAmount" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="Ingredient.Id" />
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,61 @@
+@page
+@model WebApp.Pages_Recipes.CreateModel
+
+        @{
+        ViewData["Title"] = "Create";
+        }
+        
+        <h1>Create</h1>
+        
+    <h4>Recipe</h4>
+    <hr />
+    <div class="row">
+    <div class="col-md-4">
+    <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Recipe.Name" class="control-label"></label>
+                <input asp-for="Recipe.Name" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Recipe.Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Recipe.Instructions" class="control-label"></label>
+                <input asp-for="Recipe.Instructions" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Recipe.Instructions" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Recipe.PreparationWay" class="control-label"></label>
+                <select asp-for="Recipe.PreparationWay" class="form-control" asp-items="Html.GetEnumSelectList<Domain.EPreparationWay>()"></select>
+                <span asp-validation-for="Recipe.PreparationWay" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Recipe.PreparationTimeInMinutes" class="control-label"></label>
+                <input asp-for="Recipe.PreparationTimeInMinutes" class="form-control" />
+                <span asp-validation-for="Recipe.PreparationTimeInMinutes" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Recipe.MealCourse" class="control-label"></label>
+                <select asp-for="Recipe.MealCourse" class="form-control" asp-items="Html.GetEnumSelectList<Domain.EMealCourse>()"></select>
+                <span asp-validation-for="Recipe.MealCourse" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Recipe.BaseServings" class="control-label"></label>
+                <input asp-for="Recipe.BaseServings" class="form-control" />
+                <span asp-validation-for="Recipe.BaseServings" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
