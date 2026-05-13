@@ -1,0 +1,15 @@
+namespace Domain;
+public static class MeasurementUnitExtensions
+{
+    public static string ToValue(this EMeasurementUnit unit) => unit switch
+    {
+        EMeasurementUnit.Gram => "g",
+        EMeasurementUnit.Milliliter => "ml",
+        EMeasurementUnit.Piece => "pc",
+        EMeasurementUnit.Deciliter => "dl",
+        EMeasurementUnit.Liter => "l",
+        EMeasurementUnit.Teaspoon => "tsp",
+        EMeasurementUnit.Tablespoon => "tbsp",
+        _ => throw new ArgumentOutOfRangeException(nameof(unit), unit, null)
+    };
+}
